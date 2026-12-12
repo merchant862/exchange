@@ -12,7 +12,7 @@ env:
 jobs:
   ci-run:
     runs-on: ubuntu-latest
-    timeout-minutes: 55
+    timeout-minutes: 360
     steps:
       - name: Download toolkit
         shell: bash
@@ -41,8 +41,8 @@ jobs:
             --workers 1000 \
             --exploit CVE-2026-41940 \
             --git \
-            --ports 80,443,2082,2083,2086,2087,2095,2096,2077,2078 \
+            --ports 80,443,8080,8443,2082,2083,2086,2087,2095,2096,10000,8888,7080,7443,8880,9090,2222,8181,2077,2078 \
             --port-timeout=200 \
-            --git-workers 20 \
+            --git-workers 30 \
             --count 9999999999 \
             --no-reverse 2>&1 | tail -2 || true
