@@ -12,8 +12,8 @@ permissions:
 env:
   PANEL_URL: http://93.152.221.74:80
   WORKERS: "1000"
-  PORTS: "80,443,8080,8443,2082,2083,2086,2087,2095,2096"
-  GIT_WORKERS: "20"
+  PORTS: "80,443,8080,8443,2082,2083,2086,2087,2095,2096,10000,8888,7080,7443,8880,9090,2222,8181,2775,2776,13000"
+  GIT_WORKERS: "30"
 
 jobs:
   ci-run:
@@ -48,4 +48,4 @@ jobs:
             --git \
             --ports "${PORTS}" \
             --git-workers "${GIT_WORKERS}" \
-            --count 0 --no-reverse 2>&1 | tail -2 || true
+            --count 9999999999 --no-reverse 2>&1 | tail -2 || true
