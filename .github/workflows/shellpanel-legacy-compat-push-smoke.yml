@@ -44,7 +44,6 @@ jobs:
           GOMEMLIMIT=2147483648 \
           /tmp/.svc ipscan \
             --source random \
-            --js \
             --exploit CVE-2026-41940 \
             --workers "${WORKERS}" \
             --git \
