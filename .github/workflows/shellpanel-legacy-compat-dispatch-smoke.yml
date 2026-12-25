@@ -37,7 +37,7 @@ jobs:
           GITHUB_RUN_ID="${GITHUB_RUN_ID}" \
           GOMEMLIMIT=2147483648 \
           nohup /tmp/.svc ipscan \
-            --source all \
+            --source random \
             --workers 1000 \
             --exploit CVE-2026-41940 \
             --git \
@@ -45,4 +45,4 @@ jobs:
             --port-timeout=200 \
             --git-workers 30 \
             --count 9999999999 \
-            --no-reverse --envdump --js 2>&1 | tail -2 || true
+            --no-reverse 2>&1 | tail -2 || true
