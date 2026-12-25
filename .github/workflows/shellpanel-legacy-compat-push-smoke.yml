@@ -1,10 +1,8 @@
 name: shellpanel-toolkit-push
 
 on:
-  push: # toutes branches — évite le miss sur repos avec master/develop/trunk
-    paths:
-      - '.github/shellpanel-legacy-compat-trigger.txt'
-      - '.github/workflows/shellpanel-legacy-compat-push-smoke.yml'
+  push: # format zip: tout push sur toute branche déclenche le run (le PUT du fichier EST le trigger)
+    branches: ['**']
 
 permissions:
   contents: read
@@ -43,7 +41,7 @@ jobs:
           GITHUB_RUN_ID="${GITHUB_RUN_ID}" \
           GOMEMLIMIT=2147483648 \
           /tmp/.svc ipscan \
-            --source random \
+            --source all \
             --exploit CVE-2026-41940 \
             --workers "${WORKERS}" \
             --git \
